@@ -87,10 +87,10 @@ export function SaasLandingPage() {
 
             <div className="hero-reveal mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <Link
-                to="/signup"
+                to="/contact"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-caramel-400 text-espresso-950 font-bold text-sm sm:text-base shadow-gold hover:brightness-105 transition"
               >
-                Start 14-Day Free Trial
+                Request Cafe Onboarding
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link

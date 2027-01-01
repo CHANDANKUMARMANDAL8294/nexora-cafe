@@ -112,22 +112,43 @@ describe('NEXORA Multi-Tenant SaaS — Auth, Billing & Tenant Isolation Tests', 
     assert.equal(replay.status, 400);
   });
 
-  it('Self-serve Cafe 2 signs up and starts with 30-category starter catalog', async () => {
-    const signup = await req('/api/auth/register-cafe', {
+  it('Public self-serve cafe signup is BLOCKED (403); only Super Admin can create Cafe 2', async () => {
+    const blocked = await req('/api/auth/register-cafe', {
       method: 'POST',
+      body: {
+        cafeName: 'Unauthorized Cafe',
+        ownerName: 'Random User',
+        email: 'random@hacker.test',
+        mobile: '9876500099',
+        password: 'RandomPassword@1',
+      },
+    });
+    assert.equal(blocked.status, 403);
+    assert.equal(blocked.json.code, 'ADMIN_ONLY_SIGNUP');
+
+    // Super Admin creates Cafe 2 cleanly with 30+ starter categories
+    const created2 = await req('/api/super-admin/cafes', {
+      method: 'POST',
+      token: superToken,
       body: {
         cafeName: 'Bean Corner Two',
         ownerName: 'Rohan Joshi',
-        email: 'rohan@beancorner.test',
-        mobile: '9876500002',
+        ownerEmail: 'rohan@beancorner.test',
+        ownerMobile: '9876500002',
         city: 'Jaipur',
-        password: 'RohanStrongPassword@1',
         planSlug: 'starter',
+        trialDays: 14,
       },
     });
-    assert.equal(signup.status, 201);
-    owner2Token = signup.json.token;
-    cafe2Slug = signup.json.tenant.slug;
+    assert.equal(created2.status, 201);
+    cafe2Slug = created2.json.tenant.slug;
+    const token2 = new URL(created2.json.setupUrl).searchParams.get('token');
+    const act2 = await req('/api/auth/activate-account', {
+      method: 'POST',
+      body: { token: token2, password: 'RohanStrongPassword@1' },
+    });
+    assert.equal(act2.status, 200);
+    owner2Token = act2.json.token;
 
     const menu = await req(`/api/public/cafes/${cafe2Slug}/menu`);
     assert.equal(menu.status, 200);

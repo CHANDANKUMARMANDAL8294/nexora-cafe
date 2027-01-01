@@ -104,14 +104,14 @@ export function PricingPage() {
                   </div>
 
                   <Link
-                    to={`/signup?plan=${p.slug}`}
+                    to="/contact"
                     className={`mt-8 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-sm font-bold transition ${
                       p.isPopular
                         ? 'bg-gradient-to-r from-gold-500 to-caramel-400 text-espresso-950 hover:brightness-105'
                         : 'bg-espresso-900 text-cream-50 hover:bg-espresso-800'
                     }`}
                   >
-                    Start {p.trialDays}-Day Free Trial
+                    Contact Admin to Activate
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

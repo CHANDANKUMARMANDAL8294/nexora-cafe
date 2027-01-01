@@ -70,7 +70,7 @@ export function SaasLoginPage() {
         </button>
         <div className="flex items-center justify-between text-xs pt-1">
           <Link to="/forgot-password" className="text-caramel-700 hover:underline">Forgot password?</Link>
-          <Link to="/signup" className="text-espresso-800 font-semibold hover:underline">Create Cafe Account</Link>
+          <Link to="/contact" className="text-espresso-800 font-semibold hover:underline">Need a cafe account?</Link>
         </div>
       </form>
     </AuthShell>
@@ -78,76 +78,28 @@ export function SaasLoginPage() {
 }
 
 export function SaasSignupPage() {
-  const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const { setSession } = useSaasAuth();
-  const [form, setForm] = useState({
-    cafeName: '',
-    ownerName: '',
-    email: '',
-    mobile: '',
-    city: '',
-    password: '',
-    planSlug: params.get('plan') || 'professional',
-  });
-  const [busy, setBusy] = useState(false);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setBusy(true);
-    try {
-      const res = await saasApi.registerCafe(form);
-      setSession(res.token, res.user, res.tenant);
-      toast.success(res.message);
-      navigate('/dashboard', { replace: true });
-    } catch (err) {
-      toast.error(err.message || 'Could not create cafe account.');
-    } finally {
-      setBusy(false);
-    }
-  };
-
   return (
-    <AuthShell title="Launch Your Cafe" subtitle="14-day free trial • Starter 30-category menu auto-loaded.">
-      <form onSubmit={handleSubmit} className="space-y-3.5">
-        <div className="relative">
-          <Store className="w-4 h-4 text-caramel-600 absolute left-4 top-1/2 -translate-y-1/2" />
-          <input required placeholder="Cafe Name" value={form.cafeName} onChange={(e) => setForm({ ...form, cafeName: e.target.value })} className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm" />
+    <AuthShell
+      title="Invite-Only Onboarding"
+      subtitle="Cafe accounts are created exclusively by the NEXORA Platform Admin."
+    >
+      <div className="space-y-4 text-sm text-espresso-700">
+        <div className="p-4 rounded-2xl bg-cream-100 border border-cream-300 leading-relaxed">
+          To keep every cafe secure and verified, public signup is disabled. Our Platform Admin creates your cafe workspace and sends you a secure single-use password setup link.
         </div>
-        <div className="relative">
-          <User className="w-4 h-4 text-caramel-600 absolute left-4 top-1/2 -translate-y-1/2" />
-          <input required placeholder="Owner Full Name" value={form.ownerName} onChange={(e) => setForm({ ...form, ownerName: e.target.value })} className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm" />
-        </div>
-        <div className="relative">
-          <Mail className="w-4 h-4 text-caramel-600 absolute left-4 top-1/2 -translate-y-1/2" />
-          <input required type="email" placeholder="Owner Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm" />
-        </div>
-        <div className="grid grid-cols-2 gap-2.5">
-          <div className="relative">
-            <Phone className="w-4 h-4 text-caramel-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input required placeholder="Mobile" value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value.replace(/\D/g, '').slice(0, 10) })} className="w-full pl-10 pr-3 py-3 rounded-2xl bg-white border border-cream-300 text-sm" />
-          </div>
-          <div className="relative">
-            <MapPin className="w-4 h-4 text-caramel-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input placeholder="City" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="w-full pl-10 pr-3 py-3 rounded-2xl bg-white border border-cream-300 text-sm" />
-          </div>
-        </div>
-        <select value={form.planSlug} onChange={(e) => setForm({ ...form, planSlug: e.target.value })} className="w-full px-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm">
-          <option value="starter">Starter Plan (14-Day Trial)</option>
-          <option value="professional">Professional Plan (14-Day Trial)</option>
-          <option value="premium">Premium Plan (14-Day Trial)</option>
-        </select>
-        <div className="relative">
-          <Lock className="w-4 h-4 text-caramel-600 absolute left-4 top-1/2 -translate-y-1/2" />
-          <input required minLength={8} type="password" placeholder="Create Password (min 8 chars)" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm" />
-        </div>
-        <button disabled={busy} className="w-full py-3.5 rounded-full bg-espresso-900 hover:bg-espresso-800 disabled:opacity-60 text-cream-50 text-sm font-semibold">
-          {busy ? 'Creating your cafe...' : 'Start Free Trial'}
-        </button>
+        <Link
+          to="/contact"
+          className="block text-center w-full py-3.5 rounded-full bg-espresso-900 hover:bg-espresso-800 text-cream-50 text-sm font-semibold transition"
+        >
+          Request Cafe Onboarding
+        </Link>
         <p className="text-center text-xs text-espresso-600">
-          Already have an account? <Link to="/login" className="text-caramel-700 font-semibold hover:underline">Sign In</Link>
+          Already invited or registered?{' '}
+          <Link to="/login" className="text-caramel-700 font-semibold hover:underline">
+            Sign In
+          </Link>
         </p>
-      </form>
+      </div>
     </AuthShell>
   );
 }

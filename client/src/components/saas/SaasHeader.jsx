@@ -47,10 +47,10 @@ export function SaasHeader({ transparent = false }) {
           </Link>
           {!user && (
             <Link
-              to="/signup"
+              to="/contact"
               className="px-5 py-2 rounded-full bg-gradient-to-r from-gold-500 to-caramel-400 text-espresso-950 text-xs font-bold hover:brightness-105 transition shadow-gold"
             >
-              Start Free Trial
+              Get Started
             </Link>
           )}
         </div>
@@ -82,8 +82,8 @@ export function SaasHeader({ transparent = false }) {
               {user ? 'Open Dashboard' : 'Sign In'}
             </Link>
             {!user && (
-              <Link to="/signup" onClick={() => setOpen(false)} className="text-center py-2.5 rounded-full bg-gold-500 text-espresso-950 text-sm font-bold">
-                Start Free Trial
+              <Link to="/contact" onClick={() => setOpen(false)} className="text-center py-2.5 rounded-full bg-gold-500 text-espresso-950 text-sm font-bold">
+                Get Started
               </Link>
             )}
           </div>
