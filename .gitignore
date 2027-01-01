@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.env
+server/.env
+client/.env
+*service-account*.json
+*credentials*.json
+*.pem
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+*.local
+.vscode/
+.idea/

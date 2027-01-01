@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #faf5ed;
+    color: #1e130d;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .bg-cafe-grain {
+    background-image:
+      radial-gradient(rgba(198, 139, 89, 0.08) 1px, transparent 1px),
+      radial-gradient(rgba(45, 29, 20, 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+  }
+
+  .gold-shimmer-text {
+    background: linear-gradient(120deg, #b18b24 0%, #f2e5b7 45%, #c9a227 70%, #b18b24 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .coupon-perforation {
+    background-image: radial-gradient(circle at 0 50%, transparent 12px, currentColor 12.5px);
+  }
+}
+
+/* Premium subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3e9da;
+}
+::-webkit-scrollbar-thumb {
+  background: #c68b59;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8e5a31;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
