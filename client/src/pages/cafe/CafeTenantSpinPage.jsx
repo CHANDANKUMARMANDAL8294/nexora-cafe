@@ -92,15 +92,24 @@ export function CafeTenantSpinPage() {
       </div>
 
       {!customer ? (
-        <form onSubmit={handleRegister} className="w-full max-w-md bg-cream-50 text-espresso-900 rounded-3xl p-6 shadow-luxe space-y-3.5">
-          <input required placeholder="Full Name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm" />
-          <input required maxLength={10} placeholder="10-Digit Mobile Number" value={form.mobileNumber} onChange={(e) => setForm({ ...form, mobileNumber: e.target.value.replace(/\D/g, '').slice(0, 10) })} className="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm" />
-          <input required type="date" value={form.dateOfBirth} onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm" />
-          <label className="flex items-start gap-2 text-xs text-espresso-700">
-            <input type="checkbox" checked={form.whatsappConsent} onChange={(e) => setForm({ ...form, whatsappConsent: e.target.checked })} className="mt-0.5" />
-            I consent to receive my coupon and offers via WhatsApp.
+        <form onSubmit={handleRegister} className="w-full max-w-[390px] bg-cream-50/95 text-espresso-900 border border-gold-300/35 rounded-[2rem] p-6 sm:p-7 shadow-luxe space-y-3.5">
+          <div className="text-center mb-3">
+            <h2 className="font-serif text-2xl font-semibold text-espresso-950">Get Your QR Reward</h2>
+            <p className="text-xs text-espresso-600 mt-0.5">No login needed · Takes 10 seconds</p>
+          </div>
+          <input required placeholder="Full Name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="w-full px-4 py-3.5 rounded-2xl bg-white border border-cream-300 text-sm font-medium focus:outline-none focus:border-caramel-500" />
+          <div className="flex">
+            <span className="inline-flex items-center px-3.5 rounded-l-2xl bg-cream-200/80 border border-r-0 border-cream-300 text-sm font-semibold text-espresso-800">+91</span>
+            <input required maxLength={10} inputMode="numeric" placeholder="Mobile Number" value={form.mobileNumber} onChange={(e) => setForm({ ...form, mobileNumber: e.target.value.replace(/\D/g, '').slice(0, 10) })} className="w-full px-4 py-3.5 rounded-r-2xl bg-white border border-cream-300 text-sm font-medium focus:outline-none focus:border-caramel-500" />
+          </div>
+          <input required type="date" aria-label="Date of Birth" value={form.dateOfBirth} onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })} className="w-full px-4 py-3.5 rounded-2xl bg-white border border-cream-300 text-sm font-medium focus:outline-none focus:border-caramel-500" />
+          <label className="flex items-center justify-center gap-2 text-[11px] text-espresso-600 pt-1 cursor-pointer">
+            <input type="checkbox" checked={form.whatsappConsent} onChange={(e) => setForm({ ...form, whatsappConsent: e.target.checked })} className="w-3.5 h-3.5 accent-espresso-900" />
+            <span>Send my coupon on WhatsApp</span>
           </label>
-          <button className="w-full py-3.5 rounded-full bg-espresso-900 text-cream-50 text-sm font-semibold">Unlock Spin Wheel</button>
+          <button className="w-full py-4 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-caramel-400 text-espresso-950 font-bold text-sm shadow-gold hover:brightness-105 transition">
+            Unlock My Coupon QR
+          </button>
         </form>
       ) : !customer.hasSpun || isSpinning ? (
         <div className="flex flex-col items-center w-full max-w-md">

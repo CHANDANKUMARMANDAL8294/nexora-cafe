@@ -169,7 +169,8 @@ export function OwnerDashboard() {
 
   const slug = overview?.tenant?.slug || 'nexora-cafe';
   const menuUrl = `${window.location.origin}/cafe/${slug}/menu`;
-  const tableUrl = `${menuUrl}?table=${encodeURIComponent(tableNo || '1')}`;
+  const rewardUrl = slug === 'nexora-cafe' ? `${window.location.origin}/register` : `${window.location.origin}/cafe/${slug}/spin`;
+  const tableUrl = `${rewardUrl}?table=${encodeURIComponent(tableNo || '1')}`;
 
   if (authLoading || !user) return null;
 
@@ -421,7 +422,8 @@ export function OwnerDashboard() {
                 </div>
               </div>
               <div className="bg-cream-50 border border-cream-300 rounded-3xl p-6 text-center shadow-soft space-y-3">
-                <h2 className="font-serif text-xl font-semibold">Table-Specific QR</h2>
+                <h2 className="font-serif text-xl font-semibold">Table Reward QR (3-Field Instant QR)</h2>
+                <p className="text-xs text-espresso-600">Opens clean Name · Mobile · DOB form (no login needed)</p>
                 <input placeholder="Table Number" value={tableNo} onChange={(e) => setTableNo(e.target.value)} className="w-32 text-center px-3 py-1.5 rounded-xl bg-white border border-cream-300 text-sm" />
                 <div className="block">
                   <div className="inline-block p-4 bg-white rounded-2xl border border-cream-300">
