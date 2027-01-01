@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Sparkles, Coffee, Gift, MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { InstallAppButton } from '../components/InstallAppButton';
 import { useCustomer } from '../context/CustomerContext';
 
 const STEPS = [
@@ -115,8 +114,6 @@ export function LandingPage() {
               <span>{ctaLabel}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
-
-            <InstallAppButton variant="hero-secondary" label="Download App" />
 
             {campaign && !campaign.enabled && (
               <span className="text-xs text-amber-200 bg-amber-950/60 border border-amber-400/40 px-4 py-2 rounded-full">
