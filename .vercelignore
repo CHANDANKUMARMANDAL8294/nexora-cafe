@@ -1,0 +1,13 @@
+node_modules
+client/node_modules
+server/node_modules
+client/dist
+.env
+server/.env
+client/.env
+.git
+*.log
+*service-account*.json
+*credentials*.json
+*.pem
+server/test
