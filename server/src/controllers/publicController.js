@@ -1,7 +1,56 @@
 import { getCampaignSettings, ALLOWED_DISCOUNTS, MAX_ALLOWED_DISCOUNT } from '../models/Settings.js';
 import { Customer } from '../models/Customer.js';
+import { Notification } from '../models/saasEntities.js';
 import { env } from '../config/env.js';
 import { syncCustomerToSheets } from '../services/googleSheets.js';
+import { sendTransactionalEmail } from '../services/emailService.js';
+import { cleanString } from '../utils/validators.js';
+
+export async function submitContactInquiry(req, res, next) {
+  try {
+    const name = cleanString(req.body?.name);
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const cafe = cleanString(req.body?.cafe || '');
+    const message = cleanString(req.body?.message);
+
+    if (name.length < 2) return res.status(400).json({ success: false, message: 'Please enter your name.' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
+    }
+    if (message.length < 5) return res.status(400).json({ success: false, message: 'Please enter a short message.' });
+
+    const ownerEmail = process.env.CONTACT_EMAIL || 'thechandankumarofficial@gmail.com';
+
+    await Notification.create({
+      title: `New Onboarding Inquiry: ${cafe || name}`,
+      message: `${name} (${email})${cafe ? ` — ${cafe}` : ''}: ${message}`,
+      severity: 'info',
+    });
+
+    const mailRes = await sendTransactionalEmail({
+      to: ownerEmail,
+      type: 'CAFE_WELCOME',
+      subject: `New NEXORA Inquiry from ${name}${cafe ? ` (${cafe})` : ''}`,
+      html: `<h2>New NEXORA Cafe Onboarding Inquiry</h2>
+        <p><strong>Name:</strong> ${name}<br/>
+        <strong>Email:</strong> ${email}<br/>
+        <strong>Cafe Name:</strong> ${cafe || 'Not specified'}</p>
+        <p><strong>Message:</strong><br/>${message}</p>`,
+      text: `Name: ${name}\nEmail: ${email}\nCafe: ${cafe}\nMessage: ${message}`,
+    });
+
+    return res.status(201).json({
+      success: true,
+      emailStatus: mailRes.status,
+      message:
+        mailRes.ok
+          ? 'Inquiry sent! Our team will contact you shortly.'
+          : 'Inquiry saved! You can also message us directly on WhatsApp (+91 8294351636) for instant onboarding.',
+    });
+  } catch (err) {
+    next(err);
+  }
+}
 
 export async function getHealth(_req, res) {
   res.json({

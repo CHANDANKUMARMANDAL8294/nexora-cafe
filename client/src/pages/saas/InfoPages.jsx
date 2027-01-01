@@ -70,10 +70,27 @@ export function AboutPage() {
 
 export function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', cafe: '', message: '' });
-  const handleSubmit = (e) => {
+  const [busy, setBusy] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    toast.success('Thanks for reaching out! Our onboarding team will reply shortly.');
-    setForm({ name: '', email: '', cafe: '', message: '' });
+    setBusy(true);
+    try {
+      const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+      const res = await fetch(`${apiBase}/api/public/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || 'Could not send message.');
+      toast.success(data.message || 'Message received!');
+      setForm({ name: '', email: '', cafe: '', message: '' });
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -84,13 +101,30 @@ export function ContactPage() {
           <p className="text-xs uppercase tracking-[0.28em] text-caramel-700 font-semibold">Contact & Sales</p>
           <h1 className="font-serif text-4xl font-semibold text-espresso-950">Launch Your Cafe on NEXORA</h1>
           <p className="text-sm text-espresso-700 leading-relaxed">
-            Need a multi-branch custom plan, white-label setup, or help importing your cafe menu? Talk to our team directly.
+            Need a cafe account, multi-branch custom plan, or help importing your cafe menu? Reach out to our team directly.
           </p>
           <div className="space-y-3 text-sm text-espresso-800 pt-2">
-            <p className="flex items-center gap-2.5"><Mail className="w-4 h-4 text-caramel-700" /> hello@nexora.com</p>
-            <p className="flex items-center gap-2.5"><Phone className="w-4 h-4 text-caramel-700" /> +91 98765 43210</p>
-            <p className="flex items-center gap-2.5"><MapPin className="w-4 h-4 text-caramel-700" /> Mumbai & Bengaluru, India</p>
+            <a href="mailto:thechandankumarofficial@gmail.com" className="flex items-center gap-2.5 hover:text-caramel-700 transition">
+              <Mail className="w-4 h-4 text-caramel-700 shrink-0" />
+              thechandankumarofficial@gmail.com
+            </a>
+            <a href="tel:+918294351636" className="flex items-center gap-2.5 hover:text-caramel-700 transition">
+              <Phone className="w-4 h-4 text-caramel-700 shrink-0" />
+              +91 8294351636
+            </a>
+            <p className="flex items-center gap-2.5">
+              <MapPin className="w-4 h-4 text-caramel-700 shrink-0" />
+              Jagatpura, Jaipur
+            </p>
           </div>
+          <a
+            href="https://wa.me/918294351636?text=Hi%20NEXORA!%20I%20want%20to%20onboard%20my%20cafe."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition"
+          >
+            Message on WhatsApp (+91 8294351636)
+          </a>
         </div>
 
         <form onSubmit={handleSubmit} className="bg-cream-50 border border-cream-300 rounded-3xl p-7 shadow-soft space-y-4">
@@ -98,7 +132,9 @@ export function ContactPage() {
           <input required type="email" placeholder="Work Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm" />
           <input placeholder="Cafe / Brand Name" value={form.cafe} onChange={(e) => setForm({ ...form, cafe: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm" />
           <textarea required rows={4} placeholder="How can we help?" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 text-sm" />
-          <button className="w-full py-3.5 rounded-full bg-espresso-900 hover:bg-espresso-800 text-cream-50 text-sm font-semibold">Send Message</button>
+          <button disabled={busy} className="w-full py-3.5 rounded-full bg-espresso-900 hover:bg-espresso-800 disabled:opacity-60 text-cream-50 text-sm font-semibold">
+            {busy ? 'Sending...' : 'Send Message'}
+          </button>
         </form>
       </main>
       <Footer />
