@@ -39,6 +39,23 @@ export const env = {
   STAFF_EMAIL: (process.env.STAFF_EMAIL || 'staff@nexoracafe.com').toLowerCase().trim(),
   STAFF_PASSWORD: process.env.STAFF_PASSWORD || '',
   STAFF_NAME: process.env.STAFF_NAME || 'NEXORA Staff',
+  // SaaS Platform Super Admin
+  SUPER_ADMIN_EMAIL: (process.env.SUPER_ADMIN_EMAIL || process.env.ADMIN_EMAIL || 'superadmin@nexora.com').toLowerCase().trim(),
+  SUPER_ADMIN_PASSWORD: process.env.SUPER_ADMIN_PASSWORD || process.env.ADMIN_PASSWORD || '',
+  SUPER_ADMIN_NAME: process.env.SUPER_ADMIN_NAME || 'NEXORA Platform Owner',
+  PLATFORM_DOMAIN: (process.env.PLATFORM_DOMAIN || 'nexora.com').toLowerCase().trim(),
+  CREDENTIALS_ENCRYPTION_KEY: process.env.CREDENTIALS_ENCRYPTION_KEY || '',
+  // Transactional Email (Resend)
+  RESEND_API_KEY: process.env.RESEND_API_KEY || '',
+  EMAIL_FROM: process.env.EMAIL_FROM || 'NEXORA <noreply@nexora.com>',
+  // Razorpay Billing (India)
+  RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID || '',
+  RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET || '',
+  RAZORPAY_WEBHOOK_SECRET: process.env.RAZORPAY_WEBHOOK_SECRET || '',
+  // Per-Tenant Google OAuth 2.0
+  GOOGLE_OAUTH_CLIENT_ID: process.env.GOOGLE_OAUTH_CLIENT_ID || '',
+  GOOGLE_OAUTH_CLIENT_SECRET: process.env.GOOGLE_OAUTH_CLIENT_SECRET || '',
+  GOOGLE_OAUTH_REDIRECT_URI: process.env.GOOGLE_OAUTH_REDIRECT_URI || '',
   DEFAULT_COUPON_EXPIRY_DAYS: Math.min(365, Math.max(1, Number(process.env.DEFAULT_COUPON_EXPIRY_DAYS) || 14)),
   DEFAULT_MIN_PURCHASE_AMOUNT: Math.max(0, Number(process.env.DEFAULT_MIN_PURCHASE_AMOUNT) || 299),
   SHEETS_RETRY_INTERVAL_MS: Math.max(15000, Number(process.env.SHEETS_RETRY_INTERVAL_MS) || 60000),

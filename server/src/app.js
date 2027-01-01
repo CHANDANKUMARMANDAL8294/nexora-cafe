@@ -13,6 +13,7 @@ import publicRoutes from './routes/publicRoutes.js';
 import customerRoutes from './routes/customerRoutes.js';
 import couponRoutes from './routes/couponRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import saasRoutes from './routes/saasRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,7 +60,16 @@ export function createApp() {
     })
   );
 
-  app.use(express.json({ limit: '256kb' }));
+  app.use(
+    express.json({
+      limit: '4mb',
+      verify: (req, _res, buf) => {
+        if (req.originalUrl?.includes('/webhooks/razorpay')) {
+          req.rawBody = buf.toString('utf8');
+        }
+      },
+    })
+  );
   app.use(express.urlencoded({ extended: true, limit: '256kb' }));
   app.use(cookieParser());
   app.use(sanitizeRequest);
@@ -69,6 +79,7 @@ export function createApp() {
   app.use('/api/customers', customerRoutes);
   app.use('/api/coupons', couponRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api', saasRoutes);
 
   // Serve built React frontend in single-service production deployments
   const clientDist = path.resolve(__dirname, '../../client/dist');

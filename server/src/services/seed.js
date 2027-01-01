@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { Admin } from '../models/Admin.js';
 import { Settings } from '../models/Settings.js';
 import { env } from '../config/env.js';
+import { ensureSaaSSeed } from './saasSeed.js';
 
 export async function ensureSeedData() {
   // 1. Ensure singleton campaign settings exist
@@ -60,4 +61,7 @@ export async function ensureSeedData() {
       console.log(`[Seed] Seeded staff account: ${env.STAFF_EMAIL}`);
     }
   }
+
+  // 4. Multi-tenant SaaS collections, plans, roles, default tenant migration & starter catalog
+  await ensureSaaSSeed();
 }

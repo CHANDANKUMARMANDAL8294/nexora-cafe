@@ -18,6 +18,12 @@ export async function getNextCustomerId() {
 
 const customerSchema = new mongoose.Schema(
   {
+    tenantId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Tenant',
+      default: null,
+      index: true,
+    },
     customerId: {
       type: String,
       required: true,

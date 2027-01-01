@@ -4,6 +4,7 @@ build/
 .env
 server/.env
 client/.env
+VERCEL-UPLOAD.env
 *service-account*.json
 *credentials*.json
 *.pem
